@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pyyaml
+kokoro-onnx
+onnxruntime
+numpy

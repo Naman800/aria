@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/core/commands/commandservice.ts","./src/core/commands/__tests__/commandservice.test.ts","./src/core/keybindings/keybindingservice.ts","./src/core/workbench/workbenchshell.tsx","./src/core/workspace/workspacepersistenceservice.ts","./src/shared/components/commandpalette.tsx"],"errors":true,"version":"6.0.3"}

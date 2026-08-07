@@ -1,0 +1,44 @@
+{
+  "name": "@aria/aria-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "clean": "rm -rf dist",
+    "dev": "tsup src/index.ts --format esm --watch",
+    "start": "tsx src/bootstrap.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aria/animation-director": "workspace:*",
+    "@aria/browser": "workspace:*",
+    "@aria/character-core": "workspace:*",
+    "@aria/computer-control": "workspace:*",
+    "@aria/config": "workspace:*",
+    "@aria/context-builder": "workspace:*",
+    "@aria/contracts": "workspace:*",
+    "@aria/conversation-director": "workspace:*",
+    "@aria/emotion": "workspace:*",
+    "@aria/events": "workspace:*",
+    "@aria/live2d-runtime": "workspace:*",
+    "@aria/llm-gateway": "workspace:*",
+    "@aria/logger": "workspace:*",
+    "@aria/memory": "workspace:*",
+    "@aria/performance-director": "workspace:*",
+    "@aria/speech-director": "workspace:*",
+    "@aria/streaming": "workspace:*",
+    "dotenv": "^17.4.2",
+    "js-yaml": "^5.2.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/ws": "^8.5.10",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.1",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  }
+}

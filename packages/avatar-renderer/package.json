@@ -1,0 +1,23 @@
+{
+  "name": "@aria/avatar-renderer",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --external pixi.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "pixi-live2d-display": "0.5.0-beta"
+  },
+  "peerDependencies": {
+    "pixi.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "pixi.js": "^7.4.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.0.0"
+  }
+}

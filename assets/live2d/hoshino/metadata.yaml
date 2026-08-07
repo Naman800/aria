@@ -1,0 +1,13 @@
+name: Hoshino
+role: Special
+category: Event
+description: Themed event avatar
+outfits:
+  default:
+    name: Default
+    description: Standard outfit
+    modelFile: Hoshino_Ai.model3.json
+  idol:
+    name: Idol
+    description: Idol performance outfit
+    modelFile: Hoshino_Ai.model3.json

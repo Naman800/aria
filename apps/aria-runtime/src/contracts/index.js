@@ -1,0 +1,1 @@
+export { RuntimeInitError } from './types';

@@ -1,0 +1,30 @@
+node_modules
+dist
+build
+.next
+.turbo
+.cache
+.env
+.DS_Store
+coverage
+*.log
+__pycache__/
+*.pyc
+.venv
+venv
+
+# Scratch and temporary files
+scratch/
+
+# Model binaries and large weights (> 50MB / binary models)
+*.onnx
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Generated audio and video files
+*.wav
+*.mp3
+*.mp4
+*.flac

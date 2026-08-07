@@ -1,0 +1,21 @@
+{
+  "name": "@aria/response-director",
+  "version": "0.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "clean": "rm -rf dist",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aria/contracts": "workspace:*",
+    "@aria/context-builder": "workspace:*"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.0.0"
+  }
+}

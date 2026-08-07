@@ -1,0 +1,13 @@
+name: Alexia
+role: Default
+category: Production
+description: Main streaming avatar
+outfits:
+  default:
+    name: Default
+    description: Standard outfit
+    modelFile: Alexia.model3.json
+  christmas:
+    name: Christmas
+    description: Special holiday outfit
+    modelFile: Alexia.model3.json

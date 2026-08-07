@@ -1,0 +1,72 @@
+import { RuntimeContext, RuntimeOptions } from '../contracts';
+import { CharacterCore } from '@aria/character-core';
+import { MemorySystem } from '@aria/memory';
+import { EmotionEngine } from '@aria/emotion';
+import { PerformanceDirector } from '@aria/performance-director';
+import { ConversationDirector } from '@aria/conversation-director';
+import { ContextBuilder } from '@aria/context-builder';
+import { LLMGateway } from '@aria/llm-gateway';
+import { SpeechDirector } from '@aria/speech-director';
+import { AnimationDirector } from '@aria/animation-director';
+import { RuntimeCoordinator } from '@aria/live2d-runtime';
+import { BrowserKernel } from '@aria/browser';
+import { ComputerControlKernel } from '@aria/computer-control';
+import { StreamingManager } from '@aria/streaming';
+export type OrchestratorState = 'INITIALIZING' | 'STARTING' | 'READY' | 'RUNNING' | 'SHUTTING_DOWN' | 'STOPPED';
+export interface SubsystemHealth {
+    name: string;
+    status: 'starting' | 'healthy' | 'degraded' | 'unhealthy' | 'failed';
+    details?: Record<string, any>;
+}
+export declare class RuntimeOrchestrator {
+    private state;
+    private runtime;
+    private context;
+    private speechProcess;
+    characterCore: CharacterCore;
+    memorySystem: MemorySystem;
+    emotionEngine: EmotionEngine;
+    performanceDirector: PerformanceDirector;
+    conversationDirector: ConversationDirector;
+    contextBuilder: ContextBuilder;
+    llmGateway: LLMGateway;
+    speechDirector: SpeechDirector;
+    animationDirector: AnimationDirector;
+    live2dCoordinator: RuntimeCoordinator;
+    browserKernel: BrowserKernel;
+    computerKernel: ComputerControlKernel;
+    streamingManager: StreamingManager;
+    private currentAvatarConfig;
+    private healthMap;
+    private startedAt;
+    private startupDurationMs;
+    private wss;
+    private frameTickInterval;
+    private overlayProcess;
+    constructor(options: RuntimeOptions);
+    getState(): OrchestratorState;
+    getContext(): RuntimeContext;
+    getHealthStatus(): SubsystemHealth[];
+    getDashboardStatus(): {
+        uptimeSeconds: number;
+        memoryUsage: {
+            rss: string;
+            heapUsed: string;
+            heapTotal: string;
+        };
+        cpuUsage: NodeJS.CpuUsage;
+        state: OrchestratorState;
+        startupDurationMs: number;
+        version: string;
+        subsystems: SubsystemHealth[];
+    };
+    start(): Promise<void>;
+    shutdown(): Promise<void>;
+    private startPresentationLayer;
+    private launchSpeechService;
+    private discoverAvatars;
+    private switchAvatar;
+    private getWorkspaceRoot;
+    private launchAriaOverlay;
+    private killAriaOverlay;
+}

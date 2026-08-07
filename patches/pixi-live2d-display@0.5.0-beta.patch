@@ -1,0 +1,38 @@
+--- a/dist/cubism4.es.js
++++ b/dist/cubism4.es.js
+@@ -6110,6 +6110,12 @@
+               this.gl.scissor(x, y, w, h);
+               this.gl.bindFramebuffer(this.gl.FRAMEBUFFER, maskRenderTexture.drawFramebuffer);
+               this.gl.viewport(0, 0, maskRenderTexture.size, maskRenderTexture.size);
++              /* ARIA TRANSPARENCY FIX: Live2D Cubism setupClippingContext() hardcodes gl.clearColor(1,1,1,1) for offscreen masks without saving/restoring clear color state.
++                 Save previous WebGL clearColor state prior to mask clear pass and restore it immediately after. */
++              {
++                const _oldCC = this.gl.getParameter(this.gl.COLOR_CLEAR_VALUE);
++                this.gl.clearColor(1, 1, 1, 1);
++                this.gl.clear(this.gl.COLOR_BUFFER_BIT);
++                this.gl.clearColor(_oldCC[0], _oldCC[1], _oldCC[2], _oldCC[3]);
++              }
+-              this.gl.clearColor(1, 1, 1, 1);
+-              this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+               for (let i = 0; i < clipContextCount; i++) {
+                 const clipContext = clippingContextList[i];
+                 const clipDrawCount = clipContext._clippingIdList.length;
+--- a/dist/index.es.js
++++ b/dist/index.es.js
+@@ -7430,6 +7430,12 @@
+               this.gl.scissor(x, y, w, h);
+               this.gl.bindFramebuffer(this.gl.FRAMEBUFFER, maskRenderTexture.drawFramebuffer);
+               this.gl.viewport(0, 0, maskRenderTexture.size, maskRenderTexture.size);
++              /* ARIA TRANSPARENCY FIX: Live2D Cubism setupClippingContext() hardcodes gl.clearColor(1,1,1,1) for offscreen masks without saving/restoring clear color state.
++                 Save previous WebGL clearColor state prior to mask clear pass and restore it immediately after. */
++              {
++                const _oldCC = this.gl.getParameter(this.gl.COLOR_CLEAR_VALUE);
++                this.gl.clearColor(1, 1, 1, 1);
++                this.gl.clear(this.gl.COLOR_BUFFER_BIT);
++                this.gl.clearColor(_oldCC[0], _oldCC[1], _oldCC[2], _oldCC[3]);
++              }
+-              this.gl.clearColor(1, 1, 1, 1);
+-              this.gl.clear(this.gl.COLOR_BUFFER_BIT);
+               for (let i = 0; i < clipContextCount; i++) {
+                 const clipContext = clippingContextList[i];
+                 const clipDrawCount = clipContext._clippingIdList.length;

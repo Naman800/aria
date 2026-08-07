@@ -1,0 +1,40 @@
+{
+  "name": "aria-project",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Aria Project Ecosystem",
+  "scripts": {
+    "start": "pnpm --filter @aria/aria-runtime start",
+    "stream": "pnpm --filter @aria/aria-stream dev",
+    "studio": "pnpm --filter @aria/aria-studio dev",
+    "build": "pnpm -r build",
+    "dev": "pnpm -r dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "changeset": "changeset",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.27.0",
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
+    "@types/node": "^20.0.0",
+    "electron": "^31.7.7",
+    "eslint": "^9.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.0.8",
+    "prettier": "^3.0.0",
+    "tsup": "^8.5.1",
+    "typescript": "^5.0.0",
+    "vitest": "^1.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "dependencies": {
+    "pixi-live2d-display": "0.5.0-beta"
+  },
+  "patchedDependencies": {
+    "pixi-live2d-display@0.5.0-beta": "patches/pixi-live2d-display@0.5.0-beta.patch"
+  }
+}
